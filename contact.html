@@ -1,89 +1,461 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact | William T. Price</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Availability | William T. Price</title>
+  <meta name="description" content="Inquiries and availability for independent non-testifying ERISA Long-Term Disability file audits and vocational methodology reviews." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231b365d'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23faf9f6' font-family='Georgia, serif' font-size='22' font-weight='bold'%3EWTP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Matches williamtprice.com design tokens + standalone preview support */
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f4f6f9;
+      --text: #1f2428;
+      --muted: #525860;
+      --accent: #1b365d;
+      --accent-hover: #132847;
+      --border: #dcdad3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.25;
+      margin-top: 0;
+    }
+
+    a { color: var(--accent); }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Sticky Header */
+    .site-header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--accent);
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Deep Navy Hero */
+    .hero-navy {
+      background: linear-gradient(135deg, #1b365d 0%, #132847 65%, #0f1f38 100%);
+      color: #faf9f6;
+      padding: 4rem 0 3.75rem;
+      border-bottom: 1px solid #0d1a2f;
+    }
+    .eyebrow-light {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #eae6dc;
+      margin: 0 0 0.65rem;
+    }
+    .hero-navy h1 {
+      color: #faf9f6;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 400;
+      margin: 0 0 0.85rem;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      max-width: 60ch;
+      margin: 0;
+    }
+
+    /* Subtle Metadata Strip */
+    .cred-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+    }
+    .cred-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .cred-dot { color: #94a3b8; }
+
+    /* Two-Column Contact Layout */
+    .contact-section {
+      padding: 3.5rem 0 4.25rem;
+      background: var(--surface-alt);
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+      .cred-dot { display: none; }
+    }
+
+    /* Left Column: Direct Details & Expect Card */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 14px rgba(15, 31, 56, 0.05);
+      margin-bottom: 1.5rem;
+    }
+    .info-card h2 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 1.15rem;
+    }
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .detail-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .detail-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .detail-label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.1rem;
+    }
+    .detail-value {
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    a.detail-value:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .callout-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      padding: 1.25rem 1.35rem;
+      font-size: 0.9rem;
+      color: #334155;
+      box-shadow: 0 2px 8px rgba(15, 31, 56, 0.04);
+    }
+    .callout-box strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+      font-size: 0.92rem;
+    }
+
+    /* Right Column: Form Card */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 2rem;
+      box-shadow: 0 6px 20px rgba(15, 31, 56, 0.06);
+    }
+    .form-card h2 {
+      font-size: 1.35rem;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    .form-intro {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 560px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    .req { color: var(--accent); }
+    .opt { color: var(--muted); font-weight: 400; }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: var(--bg);
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.1);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .btn-submit {
+      display: inline-block;
+      padding: 0.78rem 1.65rem;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: 0;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-submit:hover {
+      background-color: var(--accent-hover);
+    }
+    .form-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 2.5rem 0;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .disclaimer { max-width: 820px; margin: 0 0 0.75rem; }
+    .copyright { margin: 0; font-weight: 500; }
+  </style>
 </head>
 <body>
-
   <header class="site-header">
-    <div class="container nav-container">
+    <div class="container nav-wrap">
       <a href="index.html" class="brand">William T. Price</a>
-      <nav class="site-nav">
-        <a href="index.html">Home</a>
-        <a href="methodology.html">Methodology</a>
-        <a href="cv.html">CV</a>
-        <a href="contact.html" class="active">Contact</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="cv.html">CV</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <main class="container page-content">
-    <section class="contact-section">
-      <h1>Contact</h1>
-      <p class="lead">
-        For ERISA LTD file-audit inquiries, Transferable Skills Analysis reviews, or general availability,
-        use the form below. Please omit claimant names, SSNs, or protected health information prior to
-        a completed conflict check and engagement agreement.
-      </p>
-
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="contact-form">
-        <div class="form-group">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" required placeholder="Attorney or firm contact">
-        </div>
-
-        <div class="form-group">
-          <label for="firm">Law Firm / Organization</label>
-          <input type="text" id="firm" name="firm" placeholder="Optional">
-        </div>
-
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required placeholder="you@firm.com">
-        </div>
-
-        <div class="form-group">
-          <label for="inquiry">Inquiry Type</label>
-          <select id="inquiry" name="inquiry">
-            <option value="tsa-audit">TSA / Vocational Audit</option>
-            <option value="ltd-appeal">ERISA LTD File Review</option>
-            <option value="general">General / Availability</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="message">Brief Overview (No Claimant PHI)</label>
-          <textarea id="message" name="message" rows="5" required
-                    placeholder="General scope, timeline, or question — please omit claimant names, SSNs, or medical records."></textarea>
-        </div>
-
-        <!-- Simple spam honeypot -->
-        <input type="text" name="_gotcha" style="display:none">
-
-        <button type="submit" class="btn">Send Inquiry</button>
-        <p class="form-note">
-          Conflict-screened, non-testifying consulting pursuant to FRCP 26(b)(4)(D).
-          You can also connect on
-          <a href="https://www.linkedin.com/in/williamt-price" target="_blank" rel="noopener">LinkedIn</a>.
+  <main>
+    <!-- Deep Navy Hero Banner -->
+    <section class="hero-navy">
+      <div class="container">
+        <p class="eyebrow-light">Contact &amp; Intake</p>
+        <h1>Inquiries &amp; Availability</h1>
+        <p class="hero-sub">
+          Need a second set of eyes on an ERISA LTD file? Send a quick note with your timeline and what you're up against—I'll reply within one business day with availability and rates.
         </p>
-      </form>
+      </div>
+    </section>
+
+    <!-- Credibility / Expectation Strip -->
+    <section class="cred-strip">
+      <div class="container cred-strip-inner">
+        <span>1 Business Day Response</span>
+        <span class="cred-dot">&bull;</span>
+        <span>Flat-Fee or Hourly Reviews</span>
+        <span class="cred-dot">&bull;</span>
+        <span>ERISA LTD Appeals &amp; File Audits</span>
+        <span class="cred-dot">&bull;</span>
+        <span>Manton, Michigan (EST)</span>
+      </div>
+    </section>
+
+    <!-- Stylized Two-Column Intake Layout -->
+    <section class="contact-section">
+      <div class="container">
+        <div class="contact-layout">
+
+          <!-- Left Column: Direct Info + Confidentiality Callout -->
+          <div>
+            <div class="info-card">
+              <h2>Direct Contact</h2>
+
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <div>
+                  <span class="detail-label">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/williamt-price/" target="_blank" rel="noopener noreferrer" class="detail-value">linkedin.com/in/williamt-price &rarr;</a>
+                </div>
+              </div>
+
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <div>
+                  <span class="detail-label">Location</span>
+                  <span class="detail-value">Manton, Michigan &bull; Remote Nationwide</span>
+                </div>
+              </div>
+
+              <div class="detail-row">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <div>
+                  <span class="detail-label">Credentials</span>
+                  <a href="cv.html" class="detail-value">View Full CV &rarr;</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout-box">
+              <strong>Quick heads-up on confidentiality</strong>
+              Please hold off on sending medical records, claim files, or client names right now. We'll run a conflict check and get an agreement signed before anything sensitive changes hands.
+            </div>
+          </div>
+
+          <!-- Right Column: Stylized Inquiry Form -->
+          <div class="form-card">
+            <h2>Send a Message</h2>
+            <p class="form-intro">Share a sentence or two about the claim stage, deadline, or scope.</p>
+
+            <!-- Replace YOUR_FORM_ID with your Formspree ID when ready -->
+            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="contact-name">Name <span class="req">*</span></label>
+                  <input id="contact-name" name="name" type="text" required placeholder="Your full name" />
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">Email <span class="req">*</span></label>
+                  <input id="contact-email" name="email" type="email" required placeholder="name@firm.com" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-firm">Firm / Organization <span class="opt">(optional)</span></label>
+                <input id="contact-firm" name="firm" type="text" placeholder="Law firm or organization" />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">How can I help? <span class="req">*</span></label>
+                <textarea id="contact-message" name="message" required placeholder="Briefly describe the claim stage, timeline, or what you need reviewed (no confidential files yet)."></textarea>
+              </div>
+
+              <div class="form-footer">
+                <button type="submit" class="btn-submit">Send Inquiry</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>
-        &copy; 2026 William T. Price. All rights reserved. &middot;
-        <a href="privacy.html">Privacy Policy</a> &middot;
-        <a href="https://www.linkedin.com/in/williamt-price" target="_blank" rel="noopener">LinkedIn</a>
+      <p class="disclaimer">
+        Content on williamtprice.com is for informational purposes only and does not constitute legal advice, medical advice, or an offer of clinical services. Viewing this site or submitting an inquiry does not create a consulting or attorney-client relationship. Views expressed are solely those of William T. Price and do not represent any employer, academic institution, or professional association.
       </p>
+      <p class="copyright">© 2026 William T. Price. All rights reserved. &bull; <a href="privacy.html">Privacy Policy</a></p>
     </div>
   </footer>
-
-</body>
-</html>
 </body>
 </html>
