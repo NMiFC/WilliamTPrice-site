@@ -580,3 +580,40 @@ a {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
+/* === CV Navy Header & Clean Print Support === */
+.container.narrow {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-navy .hero-sub a {
+  color: #faf9f6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-navy .hero-sub a:hover {
+  color: #eae6dc;
+}
+
+@media print {
+  .hero-navy {
+    background: none !important;
+    color: #000000 !important;
+    border-bottom: 1px solid #000000 !important;
+    padding: 0 0 1rem 0 !important;
+  }
+
+  .hero-navy h1,
+  .hero-navy .eyebrow-light,
+  .hero-navy .hero-sub,
+  .hero-navy .hero-sub a {
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
