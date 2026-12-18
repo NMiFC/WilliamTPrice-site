@@ -628,6 +628,16 @@ a {
   color: #1b365d;
 }
 
+/* === White Card Styling for Methodology Stage Rows === */
+.cv-section .stage-row {
+  background-color: #ffffff;
+  border: 1px solid #dcdad3;
+  border-left: 3px solid #1b365d;
+  border-radius: 0 6px 6px 0;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(15, 31, 56, 0.04);
+}
+
 .proof-card {
   background-color: #ffffff;
   border: 1px solid #dcdad3;
