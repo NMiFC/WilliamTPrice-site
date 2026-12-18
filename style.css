@@ -689,3 +689,33 @@ a {
   font-size: 0.9rem;
   color: #e2e8f0;
 }
+
+/* === Contact Expect Strip === */
+.expect-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.expect-card {
+  background-color: #ffffff;
+  border: 1px solid #dcdad3;
+  border-radius: 4px;
+  padding: 1rem;
+}
+
+.expect-card strong {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1b365d;
+  margin-bottom: 0.25rem;
+}
+
+.expect-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #334155;
+}
